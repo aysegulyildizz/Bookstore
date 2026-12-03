@@ -1,0 +1,19 @@
+Suspected defects from Week 1 expanded suite vs original implementation.
+Oracle: student brief section 4. Implementation was not changed.
+
+SD-1 premium threshold uses > instead of >=
+  discount_rate(10000, True, False) = 10   expected 15
+  discount_rate(10000, True, True)  = 10   expected 15
+  discount_rate(10001, True, False) = 15   expected 15 (pass)
+  discount_rate(9999, True, False)  = 10   expected 10 (pass)
+
+SD-2 exact stock rejected
+  place(sku A, qty 5, stock 5) -> ValueError insufficient stock; stock unchanged, no order
+  place(sku A, qty 1, stock 1) -> ValueError insufficient stock; stock unchanged, no order
+  expected: success, stock 0, status PLACED
+
+SD-3 SHIPPED is not terminal for cancel
+  after place qty 2 (stock 5->3) and ship:
+    cancel('O1') DID NOT RAISE
+    status CANCELLED (expected SHIPPED)
+    stock {'A': 5} (expected 3 — reserved stock must not be restored)

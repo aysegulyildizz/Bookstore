@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 2 items
+
+tests/test_starter.py::test_standard_shipping PASSED                     [ 50%]
+tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+
+=============================== warnings summary ===============================
+../../../../../home/ubuntu/.local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475
+  /home/ubuntu/.local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/.pytest_cache/v/cache/nodeids: [Errno 1] Operation not permitted: '/cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/pytest-cache-files-_za_u71p'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 2 passed, 1 warning in 10.15s =========================
