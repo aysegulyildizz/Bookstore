@@ -1,0 +1,51 @@
+
+=== BEFORE repair (shared module-level shop) ===
+01/10 fwd  FAIL  order=test_order_dep_place_two_leaves_three then test_order_dep_exact_stock_from_five  rc=1
+         /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/bookstore/orders.py:15: ValueError: insufficient stock
+         FAILED evidence/flaky_demo/test_flaky_shared_shop.py::test_order_dep_exact_stock_from_five
+02/10 fwd  FAIL  order=test_order_dep_place_two_leaves_three then test_order_dep_exact_stock_from_five  rc=1
+         /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/bookstore/orders.py:15: ValueError: insufficient stock
+         FAILED evidence/flaky_demo/test_flaky_shared_shop.py::test_order_dep_exact_stock_from_five
+03/10 fwd  FAIL  order=test_order_dep_place_two_leaves_three then test_order_dep_exact_stock_from_five  rc=1
+         /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/bookstore/orders.py:15: ValueError: insufficient stock
+         FAILED evidence/flaky_demo/test_flaky_shared_shop.py::test_order_dep_exact_stock_from_five
+04/10 fwd  FAIL  order=test_order_dep_place_two_leaves_three then test_order_dep_exact_stock_from_five  rc=1
+         /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/bookstore/orders.py:15: ValueError: insufficient stock
+         FAILED evidence/flaky_demo/test_flaky_shared_shop.py::test_order_dep_exact_stock_from_five
+05/10 fwd  FAIL  order=test_order_dep_place_two_leaves_three then test_order_dep_exact_stock_from_five  rc=1
+         /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/bookstore/orders.py:15: ValueError: insufficient stock
+         FAILED evidence/flaky_demo/test_flaky_shared_shop.py::test_order_dep_exact_stock_from_five
+06/10 rev  FAIL  order=test_order_dep_exact_stock_from_five then test_order_dep_place_two_leaves_three  rc=1
+         /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/bookstore/orders.py:15: ValueError: insufficient stock
+         FAILED evidence/flaky_demo/test_flaky_shared_shop.py::test_order_dep_place_two_leaves_three
+07/10 rev  FAIL  order=test_order_dep_exact_stock_from_five then test_order_dep_place_two_leaves_three  rc=1
+         /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/bookstore/orders.py:15: ValueError: insufficient stock
+         FAILED evidence/flaky_demo/test_flaky_shared_shop.py::test_order_dep_place_two_leaves_three
+08/10 rev  FAIL  order=test_order_dep_exact_stock_from_five then test_order_dep_place_two_leaves_three  rc=1
+         /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/bookstore/orders.py:15: ValueError: insufficient stock
+         FAILED evidence/flaky_demo/test_flaky_shared_shop.py::test_order_dep_place_two_leaves_three
+09/10 rev  FAIL  order=test_order_dep_exact_stock_from_five then test_order_dep_place_two_leaves_three  rc=1
+         /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/bookstore/orders.py:15: ValueError: insufficient stock
+         FAILED evidence/flaky_demo/test_flaky_shared_shop.py::test_order_dep_place_two_leaves_three
+10/10 rev  FAIL  order=test_order_dep_exact_stock_from_five then test_order_dep_place_two_leaves_three  rc=1
+         /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/bookstore/orders.py:15: ValueError: insufficient stock
+         FAILED evidence/flaky_demo/test_flaky_shared_shop.py::test_order_dep_place_two_leaves_three
+summary: 0 passed, 10 failed / 10
+
+=== AFTER repair (fresh shop fixture) ===
+01/10 fwd  PASS  order=test_isolated_place_two_leaves_three then test_isolated_exact_stock_from_five  rc=0
+02/10 fwd  PASS  order=test_isolated_place_two_leaves_three then test_isolated_exact_stock_from_five  rc=0
+03/10 fwd  PASS  order=test_isolated_place_two_leaves_three then test_isolated_exact_stock_from_five  rc=0
+04/10 fwd  PASS  order=test_isolated_place_two_leaves_three then test_isolated_exact_stock_from_five  rc=0
+05/10 fwd  PASS  order=test_isolated_place_two_leaves_three then test_isolated_exact_stock_from_five  rc=0
+06/10 rev  PASS  order=test_isolated_exact_stock_from_five then test_isolated_place_two_leaves_three  rc=0
+07/10 rev  PASS  order=test_isolated_exact_stock_from_five then test_isolated_place_two_leaves_three  rc=0
+08/10 rev  PASS  order=test_isolated_exact_stock_from_five then test_isolated_place_two_leaves_three  rc=0
+09/10 rev  PASS  order=test_isolated_exact_stock_from_five then test_isolated_place_two_leaves_three  rc=0
+10/10 rev  PASS  order=test_isolated_exact_stock_from_five then test_isolated_place_two_leaves_three  rc=0
+summary: 10 passed, 0 failed / 10
+
+=== verdict ===
+before: 10/10 failed (order-dependent flake expected)
+after:  0/10 failed (want 0)
+repaired pair is stable in both orders; flake is not in the final suite.
