@@ -1,0 +1,20 @@
+........................................................................ [ 69%]
+................................                                         [100%]
+=============================== warnings summary ===============================
+../../../../../home/ubuntu/.local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475
+  /home/ubuntu/.local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/.pytest_cache/v/cache/nodeids: [Errno 1] Operation not permitted: '/cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/pytest-cache-files-9r8rfw1a'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore/__init__.py       0      0      0      0   100%
+bookstore/orders.py        27      0     10      0   100%
+bookstore/pricing.py       23      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      50      0     26      0   100%
+Coverage XML written to file coverage.xml
+104 passed, 1 warning in 66.66s (0:01:06)

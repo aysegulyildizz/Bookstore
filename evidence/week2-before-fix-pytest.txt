@@ -1,0 +1,171 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 104 items
+
+tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F1] FAILED [  0%]
+tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F2] FAILED [  1%]
+tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F3] PASSED [  2%]
+tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F4] PASSED [  3%]
+tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F5] PASSED [  4%]
+tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F6] PASSED [  5%]
+tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F7] PASSED [  6%]
+tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F8] PASSED [  7%]
+tests/test_decision_tables.py::test_discount_reduced_decision_table[DT-D-R1] FAILED [  8%]
+tests/test_decision_tables.py::test_discount_reduced_decision_table[DT-D-R2] PASSED [  9%]
+tests/test_decision_tables.py::test_discount_reduced_decision_table[DT-D-R3] PASSED [ 10%]
+tests/test_decision_tables.py::test_discount_reduced_decision_table[DT-D-R4] PASSED [ 11%]
+tests/test_decision_tables.py::test_DT_D_NEG_negative_subtotal_dont_care_flags[False-False] PASSED [ 12%]
+tests/test_decision_tables.py::test_DT_D_NEG_negative_subtotal_dont_care_flags[False-True] PASSED [ 13%]
+tests/test_decision_tables.py::test_DT_D_NEG_negative_subtotal_dont_care_flags[True-False] PASSED [ 14%]
+tests/test_decision_tables.py::test_DT_D_NEG_negative_subtotal_dont_care_flags[True-True] PASSED [ 15%]
+tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F1] PASSED [ 16%]
+tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F2] PASSED [ 17%]
+tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F3] PASSED [ 18%]
+tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F4] PASSED [ 19%]
+tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F5] PASSED [ 20%]
+tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F6] PASSED [ 21%]
+tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F7] PASSED [ 22%]
+tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F8] PASSED [ 23%]
+tests/test_decision_tables.py::test_shipping_reduced_decision_table[DT-S-R1] PASSED [ 24%]
+tests/test_decision_tables.py::test_shipping_reduced_decision_table[DT-S-R2] PASSED [ 25%]
+tests/test_decision_tables.py::test_shipping_reduced_decision_table[DT-S-R3] PASSED [ 25%]
+tests/test_decision_tables.py::test_shipping_reduced_decision_table[DT-S-R4] PASSED [ 26%]
+tests/test_decision_tables.py::test_DT_S_NEG_negative_subtotal_dont_care_flags[False-False] PASSED [ 27%]
+tests/test_decision_tables.py::test_DT_S_NEG_negative_subtotal_dont_care_flags[False-True] PASSED [ 28%]
+tests/test_decision_tables.py::test_DT_S_NEG_negative_subtotal_dont_care_flags[True-False] PASSED [ 29%]
+tests/test_decision_tables.py::test_DT_S_NEG_negative_subtotal_dont_care_flags[True-True] PASSED [ 30%]
+tests/test_orders.py::test_BVA_Q_0_zero_quantity_rejected PASSED         [ 31%]
+tests/test_orders.py::test_BVA_Q_N1_negative_quantity_rejected PASSED    [ 32%]
+tests/test_orders.py::test_BVA_Q_1_minimum_positive_quantity PASSED      [ 33%]
+tests/test_orders.py::test_BVA_Q_stock_minus_one PASSED                  [ 34%]
+tests/test_orders.py::test_BVA_Q_EQ_exact_stock_permitted FAILED         [ 35%]
+tests/test_orders.py::test_BVA_Q_stock_plus_one_insufficient PASSED      [ 36%]
+tests/test_orders.py::test_EP_STK_0_existing_sku_with_zero_stock PASSED  [ 37%]
+tests/test_orders.py::test_EP_SKU_M_unknown_sku_rejected PASSED          [ 38%]
+tests/test_orders.py::test_BVA_UP_0_zero_unit_price_rejected PASSED      [ 39%]
+tests/test_orders.py::test_BVA_UP_N1_negative_unit_price_rejected PASSED [ 40%]
+tests/test_orders.py::test_BVA_UP_1_minimum_positive_unit_price PASSED   [ 41%]
+tests/test_orders.py::test_EP_OID_D_duplicate_order_id_rejected PASSED   [ 42%]
+tests/test_orders.py::test_EP_OID_U_unique_ids_are_independent PASSED    [ 43%]
+tests/test_orders.py::test_EP_SKU_E_skus_have_independent_stock PASSED   [ 44%]
+tests/test_orders.py::test_place_stores_spec_total_with_flags PASSED     [ 45%]
+tests/test_orders.py::test_place_exact_stock_one_item FAILED             [ 46%]
+tests/test_orders.py::test_invalid_combination_quantity_ok_unknown_sku PASSED [ 47%]
+tests/test_pricing.py::test_EP_SUB_N_discount_rejects_negative[std-BVA-SUB-N1] PASSED [ 48%]
+tests/test_pricing.py::test_EP_SUB_N_discount_rejects_negative[std-EP-SUB-N-100] PASSED [ 49%]
+tests/test_pricing.py::test_EP_SUB_N_discount_rejects_negative[std-EP-SUB-N-15000] PASSED [ 50%]
+tests/test_pricing.py::test_EP_SUB_N_discount_rejects_negative[premium-BVA-SUB-N1] PASSED [ 50%]
+tests/test_pricing.py::test_EP_SUB_N_discount_rejects_negative[premium-EP-SUB-N-100] PASSED [ 51%]
+tests/test_pricing.py::test_EP_SUB_N_discount_rejects_negative[premium-EP-SUB-N-15000] PASSED [ 52%]
+tests/test_pricing.py::test_EP_SUB_N_discount_rejects_negative[coupon-BVA-SUB-N1] PASSED [ 53%]
+tests/test_pricing.py::test_EP_SUB_N_discount_rejects_negative[coupon-EP-SUB-N-100] PASSED [ 54%]
+tests/test_pricing.py::test_EP_SUB_N_discount_rejects_negative[coupon-EP-SUB-N-15000] PASSED [ 55%]
+tests/test_pricing.py::test_EP_SUB_N_discount_rejects_negative[both-BVA-SUB-N1] PASSED [ 56%]
+tests/test_pricing.py::test_EP_SUB_N_discount_rejects_negative[both-EP-SUB-N-100] PASSED [ 57%]
+tests/test_pricing.py::test_EP_SUB_N_discount_rejects_negative[both-EP-SUB-N-15000] PASSED [ 58%]
+tests/test_pricing.py::test_EP_SUB_N_shipping_rejects_negative[std-BVA-SUB-N1] PASSED [ 59%]
+tests/test_pricing.py::test_EP_SUB_N_shipping_rejects_negative[std-EP-SUB-N-100] PASSED [ 60%]
+tests/test_pricing.py::test_EP_SUB_N_shipping_rejects_negative[std-EP-SUB-N-15000] PASSED [ 61%]
+tests/test_pricing.py::test_EP_SUB_N_shipping_rejects_negative[premium-BVA-SUB-N1] PASSED [ 62%]
+tests/test_pricing.py::test_EP_SUB_N_shipping_rejects_negative[premium-EP-SUB-N-100] PASSED [ 63%]
+tests/test_pricing.py::test_EP_SUB_N_shipping_rejects_negative[premium-EP-SUB-N-15000] PASSED [ 64%]
+tests/test_pricing.py::test_EP_SUB_N_shipping_rejects_negative[express-BVA-SUB-N1] PASSED [ 65%]
+tests/test_pricing.py::test_EP_SUB_N_shipping_rejects_negative[express-EP-SUB-N-100] PASSED [ 66%]
+tests/test_pricing.py::test_EP_SUB_N_shipping_rejects_negative[express-EP-SUB-N-15000] PASSED [ 67%]
+tests/test_pricing.py::test_EP_SUB_N_shipping_rejects_negative[both-BVA-SUB-N1] PASSED [ 68%]
+tests/test_pricing.py::test_EP_SUB_N_shipping_rejects_negative[both-EP-SUB-N-100] PASSED [ 69%]
+tests/test_pricing.py::test_EP_SUB_N_shipping_rejects_negative[both-EP-SUB-N-15000] PASSED [ 70%]
+tests/test_pricing.py::test_EP_SUB_N_order_total_rejects_negative[-1] PASSED [ 71%]
+tests/test_pricing.py::test_EP_SUB_N_order_total_rejects_negative[-100] PASSED [ 72%]
+tests/test_pricing.py::test_BVA_SUB_0_zero_is_valid_subtotal PASSED      [ 73%]
+tests/test_pricing.py::test_BVA_SUB_1_smallest_positive_subtotal PASSED  [ 74%]
+tests/test_pricing.py::test_BVA_SUB_9999_premium_ten_percent PASSED      [ 75%]
+tests/test_pricing.py::test_BVA_SUB_10000_premium_fifteen_percent FAILED [ 75%]
+tests/test_pricing.py::test_BVA_SUB_10001_premium_fifteen_percent PASSED [ 76%]
+tests/test_pricing.py::test_BVA_SUB_14999_shipping_still_charged PASSED  [ 77%]
+tests/test_pricing.py::test_BVA_SUB_15000_shipping_free PASSED           [ 78%]
+tests/test_pricing.py::test_BVA_SUB_15001_shipping_free PASSED           [ 79%]
+tests/test_pricing.py::test_OT_FLOOR_discount_rounded_down[OT-FLOOR-1] PASSED [ 80%]
+tests/test_pricing.py::test_OT_FLOOR_discount_rounded_down[OT-FLOOR-19] PASSED [ 81%]
+tests/test_pricing.py::test_OT_FLOOR_discount_rounded_down[OT-FLOOR-99] PASSED [ 82%]
+tests/test_pricing.py::test_OT_FLOOR_discount_rounded_down[OT-FLOOR-10001] PASSED [ 83%]
+tests/test_pricing.py::test_OT_SHIP_ORIG_shipping_uses_original_subtotal PASSED [ 84%]
+tests/test_pricing.py::test_OT_COMPOSITION_matches_spec_formula PASSED   [ 85%]
+tests/test_pricing.py::test_EP_SUB_interior_points_match_spec PASSED     [ 86%]
+tests/test_starter.py::test_standard_shipping PASSED                     [ 87%]
+tests/test_starter.py::test_order_reduces_stock PASSED                   [ 88%]
+tests/test_state_transitions.py::test_ST_P_OK_place_enters_placed PASSED [ 89%]
+tests/test_state_transitions.py::test_ST_SH_OK_placed_to_shipped_stock_unchanged PASSED [ 90%]
+tests/test_state_transitions.py::test_ST_CA_OK_placed_to_cancelled_restores_stock_once PASSED [ 91%]
+tests/test_state_transitions.py::test_ST_SH_SH_shipped_cannot_ship_again PASSED [ 92%]
+tests/test_state_transitions.py::test_ST_SH_CA_shipped_cannot_cancel FAILED [ 93%]
+tests/test_state_transitions.py::test_ST_CA_SH_cancelled_cannot_ship PASSED [ 94%]
+tests/test_state_transitions.py::test_ST_CA_CA_cancelled_cannot_cancel_again PASSED [ 95%]
+tests/test_state_transitions.py::test_ST_UNK_SH_unknown_order_ship_keyerror PASSED [ 96%]
+tests/test_state_transitions.py::test_ST_UNK_CA_unknown_order_cancel_keyerror PASSED [ 97%]
+tests/test_state_transitions.py::test_ST_P_DUP_place_does_not_replace_existing PASSED [ 98%]
+tests/test_state_transitions.py::test_ST_TWO_ORDERS_independent_lifecycles PASSED [ 99%]
+tests/test_state_transitions.py::test_ST_P_INV_invalid_place_creates_no_order PASSED [100%]
+
+=================================== FAILURES ===================================
+__________________ test_discount_full_decision_table[DT-D-F1] __________________
+tests/test_decision_tables.py:33: in test_discount_full_decision_table
+    assert discount_rate(subtotal, premium, coupon) == expected
+E   assert 10 == 15
+E    +  where 10 = discount_rate(10000, True, True)
+__________________ test_discount_full_decision_table[DT-D-F2] __________________
+tests/test_decision_tables.py:33: in test_discount_full_decision_table
+    assert discount_rate(subtotal, premium, coupon) == expected
+E   assert 10 == 15
+E    +  where 10 = discount_rate(10000, True, False)
+________________ test_discount_reduced_decision_table[DT-D-R1] _________________
+tests/test_decision_tables.py:50: in test_discount_reduced_decision_table
+    assert discount_rate(subtotal, premium, coupon) == expected
+E   assert 10 == 15
+E    +  where 10 = discount_rate(10000, True, False)
+_____________________ test_BVA_Q_EQ_exact_stock_permitted ______________________
+tests/test_orders.py:47: in test_BVA_Q_EQ_exact_stock_permitted
+    total = shop.place('O1', 'A', 5, 2000)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+bookstore/orders.py:15: in place
+    raise ValueError('insufficient stock')
+E   ValueError: insufficient stock
+_______________________ test_place_exact_stock_one_item ________________________
+tests/test_orders.py:142: in test_place_exact_stock_one_item
+    shop.place('O1', 'A', 1, 2000)
+bookstore/orders.py:15: in place
+    raise ValueError('insufficient stock')
+E   ValueError: insufficient stock
+__________________ test_BVA_SUB_10000_premium_fifteen_percent __________________
+tests/test_pricing.py:79: in test_BVA_SUB_10000_premium_fifteen_percent
+    assert discount_rate(10000, True, False) == 15
+E   assert 10 == 15
+E    +  where 10 = discount_rate(10000, True, False)
+_____________________ test_ST_SH_CA_shipped_cannot_cancel ______________________
+tests/test_state_transitions.py:60: in test_ST_SH_CA_shipped_cannot_cancel
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=============================== warnings summary ===============================
+../../../../../home/ubuntu/.local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475
+  /home/ubuntu/.local/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/.pytest_cache/v/cache/nodeids: [Errno 1] Operation not permitted: '/cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/pytest-cache-files-611ozsup'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+../../../../../home/ubuntu/.local/lib/python3.12/site-packages/_pytest/cacheprovider.py:429
+  /home/ubuntu/.local/lib/python3.12/site-packages/_pytest/cacheprovider.py:429: PytestCacheWarning: could not create cache path /cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/.pytest_cache/v/cache/lastfailed: [Errno 1] Operation not permitted: '/cursor/stores/bc-6954c54d-339c-40bb-8a0d-8659a57f5d6a/internal/bookstore_project/pytest-cache-files-6y41at6v'
+    config.cache.set("cache/lastfailed", self.lastfailed)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F1]
+FAILED tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F2]
+FAILED tests/test_decision_tables.py::test_discount_reduced_decision_table[DT-D-R1]
+FAILED tests/test_orders.py::test_BVA_Q_EQ_exact_stock_permitted - ValueError...
+FAILED tests/test_orders.py::test_place_exact_stock_one_item - ValueError: in...
+FAILED tests/test_pricing.py::test_BVA_SUB_10000_premium_fifteen_percent - as...
+FAILED tests/test_state_transitions.py::test_ST_SH_CA_shipped_cannot_cancel
+=================== 7 failed, 97 passed, 2 warnings in 0.68s ===================

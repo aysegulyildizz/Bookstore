@@ -1,0 +1,30 @@
+Week 2 confirmation of suspected defects against original implementation
+(commit b720291 / tests 013fe67). Assertions not weakened.
+
+Re-run: python3 -m pytest -v --tb=short
+Result: 104 collected; 7 failed, 97 passed (same 7 nodes as Week 1).
+
+=== SD-1 Premium 15% uses subtotal > 10000 instead of >= ===
+discount_rate(10000, True, False) = 10  expected 15
+discount_rate(10000, True, True)  = 10  expected 15
+discount_rate(9999, True, False)  = 10  expected 10  (off-point control)
+discount_rate(10001, True, False) = 15  expected 15  (off-point control)
+order_total(10000, True, False, False) = 9500  expected 9000
+  (10000 - floor(15%) + premium shipping 500 = 10000 - 1500 + 500)
+Oracle: "Premium: ara toplam en az 10.000 cent ise %15"
+Code: bookstore/pricing.py discount_rate: if premium and subtotal > 10000
+
+=== SD-2 Exact stock rejected (quantity >= stock) ===
+place(sku A, qty 5, stock 5) -> ValueError: insufficient stock; stock unchanged; no order
+place(sku A, qty 1, stock 1) -> ValueError: insufficient stock; stock unchanged
+Oracle: "Tam stok kadar sipariş serbesttir."
+Code: bookstore/orders.py place: if quantity >= self.stock[sku]
+
+=== SD-3 SHIPPED is not terminal for cancel ===
+place qty 2 from stock 5 -> stock 3, PLACED
+ship -> stock 3, SHIPPED
+cancel('O1') DID NOT RAISE
+  status CANCELLED (expected SHIPPED)
+  stock 5 (expected 3 — reserved stock must not be restored after ship)
+Oracle: "SHIPPED and CANCELLED are terminal. Invalid transition -> ValueError; status/stock must not change."
+Code: bookstore/orders.py cancel: only status == 'CANCELLED' is rejected

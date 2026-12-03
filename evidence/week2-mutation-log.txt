@@ -1,0 +1,106 @@
+Week 2 controlled mutation experiment
+Baseline: corrected implementation (git HEAD after SD-1/SD-2/SD-3).
+Each mutant is a single change; source restored from git after every run.
+Live mutants are not committed.
+
+Mutants: 10
+Killed (expanded suite): 10
+Survived (non-equivalent until reviewed): 0
+Equivalent / invalid / timeout: 0 / 0 / 0
+Mutation score = killed / (killed + non-equivalent survived) = 10/10 = 100.0%
+
+ID   kind         file:line                    starter   expanded  first expanded killer
+--------------------------------------------------------------------------------------------------------------
+M1   relational   bookstore/pricing.py:4      survived  killed    tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F1]
+M2   relational   bookstore/pricing.py:16     survived  killed    tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F1]
+M3   relational   bookstore/orders.py:14      survived  killed    tests/test_orders.py::test_BVA_Q_EQ_exact_stock_permitted
+M4   arithmetic   bookstore/pricing.py:26     survived  killed    tests/test_orders.py::test_place_stores_spec_total_with_flags
+M5   arithmetic   bookstore/pricing.py:27     survived  killed    tests/test_orders.py::test_place_stores_spec_total_with_flags
+M6   boolean      bookstore/pricing.py:4      survived  killed    tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F3]
+M7   constant     bookstore/pricing.py:5      survived  killed    tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F1]
+M8   constant     bookstore/pricing.py:19     survived  killed    tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F5]
+M9   boolean      bookstore/pricing.py:8      survived  killed    tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F3]
+M10  relational   bookstore/orders.py:30      survived  killed    tests/test_state_transitions.py::test_ST_SH_CA_shipped_cannot_cancel
+
+Per-mutant detail
+--------------------------------------------------------------------------------------------------------------
+M1 (relational) bookstore/pricing.py:4
+  original: if premium and subtotal >= 10000:
+  mutated:  if premium and subtotal > 10000:
+  note:     off-by-one at the premium 15% closed bound (original SD-1)
+  starter:  survived  2 passed in 0.09s  failed=[]
+  expanded: killed  4 failed, 100 passed in 0.06s  n_failed=4
+  killers:  tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F1], tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F2], tests/test_decision_tables.py::test_discount_reduced_decision_table[DT-D-R1], tests/test_pricing.py::test_BVA_SUB_10000_premium_fifteen_percent
+
+M2 (relational) bookstore/pricing.py:16
+  original: if subtotal >= 15000:
+  mutated:  if subtotal > 15000:
+  note:     off-by-one at the free-shipping closed bound
+  starter:  survived  2 passed in 0.08s  failed=[]
+  expanded: killed  7 failed, 97 passed in 0.06s  n_failed=7
+  killers:  tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F1], tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F2], tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F3], tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F4], tests/test_decision_tables.py::test_shipping_reduced_decision_table[DT-S-R1], tests/test_pricing.py::test_BVA_SUB_15000_shipping_free, tests/test_pricing.py::test_OT_SHIP_ORIG_shipping_uses_original_subtotal
+
+M3 (relational) bookstore/orders.py:14
+  original: if quantity > self.stock[sku]:
+  mutated:  if quantity >= self.stock[sku]:
+  note:     rejects exact stock (original SD-2)
+  starter:  survived  2 passed in 0.08s  failed=[]
+  expanded: killed  2 failed, 102 passed in 0.06s  n_failed=2
+  killers:  tests/test_orders.py::test_BVA_Q_EQ_exact_stock_permitted, tests/test_orders.py::test_place_exact_stock_one_item
+
+M4 (arithmetic) bookstore/pricing.py:26
+  original: discount = subtotal * discount_rate(subtotal, premium, coupon) // 100
+  mutated:  discount = subtotal * discount_rate(subtotal, premium, coupon) // 10
+  note:     floors discount against 10 instead of 100
+  starter:  survived  2 passed in 0.51s  failed=[]
+  expanded: killed  10 failed, 94 passed in 0.06s  n_failed=10
+  killers:  tests/test_orders.py::test_place_stores_spec_total_with_flags, tests/test_pricing.py::test_BVA_SUB_1_smallest_positive_subtotal, tests/test_pricing.py::test_BVA_SUB_10000_premium_fifteen_percent, tests/test_pricing.py::test_BVA_SUB_10001_premium_fifteen_percent, tests/test_pricing.py::test_OT_FLOOR_discount_rounded_down[OT-FLOOR-1], tests/test_pricing.py::test_OT_FLOOR_discount_rounded_down[OT-FLOOR-19], tests/test_pricing.py::test_OT_FLOOR_discount_rounded_down[OT-FLOOR-99], tests/test_pricing.py::test_OT_FLOOR_discount_rounded_down[OT-FLOOR-10001] (+2 more)
+
+M5 (arithmetic) bookstore/pricing.py:27
+  original: return subtotal - discount + shipping_fee(subtotal, premium, express)
+  mutated:  return subtotal + discount + shipping_fee(subtotal, premium, express)
+  note:     adds the discount instead of subtracting it
+  starter:  survived  2 passed in 0.01s  failed=[]
+  expanded: killed  8 failed, 96 passed in 0.06s  n_failed=8
+  killers:  tests/test_orders.py::test_place_stores_spec_total_with_flags, tests/test_pricing.py::test_BVA_SUB_10000_premium_fifteen_percent, tests/test_pricing.py::test_BVA_SUB_10001_premium_fifteen_percent, tests/test_pricing.py::test_OT_FLOOR_discount_rounded_down[OT-FLOOR-19], tests/test_pricing.py::test_OT_FLOOR_discount_rounded_down[OT-FLOOR-99], tests/test_pricing.py::test_OT_FLOOR_discount_rounded_down[OT-FLOOR-10001], tests/test_pricing.py::test_OT_SHIP_ORIG_shipping_uses_original_subtotal, tests/test_pricing.py::test_OT_COMPOSITION_matches_spec_formula
+
+M6 (boolean) bookstore/pricing.py:4
+  original: if premium and subtotal >= 10000:
+  mutated:  if premium or subtotal >= 10000:
+  note:     non-premium high subtotals wrongly get 15%
+  starter:  survived  2 passed in 0.01s  failed=[]
+  expanded: killed  11 failed, 93 passed in 0.06s  n_failed=11
+  killers:  tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F3], tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F4], tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F5], tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F6], tests/test_decision_tables.py::test_discount_reduced_decision_table[DT-D-R2], tests/test_decision_tables.py::test_discount_reduced_decision_table[DT-D-R4], tests/test_orders.py::test_BVA_Q_EQ_exact_stock_permitted, tests/test_pricing.py::test_BVA_SUB_1_smallest_positive_subtotal (+3 more)
+
+M7 (constant) bookstore/pricing.py:5
+  original:         return 15 / 
+  mutated:          return 14 / 
+  note:     premium high-band rate 15 -> 14
+  starter:  survived  2 passed in 0.01s  failed=[]
+  expanded: killed  10 failed, 94 passed in 0.06s  n_failed=10
+  killers:  tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F1], tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F2], tests/test_decision_tables.py::test_discount_reduced_decision_table[DT-D-R1], tests/test_orders.py::test_place_stores_spec_total_with_flags, tests/test_pricing.py::test_BVA_SUB_10000_premium_fifteen_percent, tests/test_pricing.py::test_BVA_SUB_10001_premium_fifteen_percent, tests/test_pricing.py::test_OT_FLOOR_discount_rounded_down[OT-FLOOR-10001], tests/test_pricing.py::test_OT_SHIP_ORIG_shipping_uses_original_subtotal (+2 more)
+
+M8 (constant) bookstore/pricing.py:19
+  original:         return 500
+  mutated:          return 1000
+  note:     premium paid shipping 500 -> 1000
+  starter:  survived  2 passed in 0.08s  failed=[]
+  expanded: killed  13 failed, 91 passed in 0.06s  n_failed=13
+  killers:  tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F5], tests/test_decision_tables.py::test_shipping_full_decision_table[DT-S-F6], tests/test_decision_tables.py::test_shipping_reduced_decision_table[DT-S-R2], tests/test_orders.py::test_place_stores_spec_total_with_flags, tests/test_pricing.py::test_BVA_SUB_1_smallest_positive_subtotal, tests/test_pricing.py::test_BVA_SUB_10000_premium_fifteen_percent, tests/test_pricing.py::test_BVA_SUB_10001_premium_fifteen_percent, tests/test_pricing.py::test_BVA_SUB_14999_shipping_still_charged (+5 more)
+
+M9 (boolean) bookstore/pricing.py:8
+  original:     if coupon:
+  mutated:      if not coupon:
+  note:     inverts the non-premium coupon branch
+  starter:  survived  2 passed in 0.09s  failed=[]
+  expanded: killed  13 failed, 91 passed in 0.06s  n_failed=13
+  killers:  tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F3], tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F4], tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F7], tests/test_decision_tables.py::test_discount_full_decision_table[DT-D-F8], tests/test_decision_tables.py::test_discount_reduced_decision_table[DT-D-R3], tests/test_decision_tables.py::test_discount_reduced_decision_table[DT-D-R4], tests/test_orders.py::test_BVA_Q_1_minimum_positive_quantity, tests/test_orders.py::test_BVA_Q_EQ_exact_stock_permitted (+5 more)
+
+M10 (relational) bookstore/orders.py:30
+  original:     def cancel(self, order_id): /         order = self.orders[order_id] /         if order['status'] != 'PLACED':
+  mutated:      def cancel(self, order_id): /         order = self.orders[order_id] /         if order['status'] == 'CANCELLED':
+  note:     SHIPPED can be cancelled again (original SD-3)
+  starter:  survived  2 passed in 0.22s  failed=[]
+  expanded: killed  1 failed, 103 passed in 0.06s  n_failed=1
+  killers:  tests/test_state_transitions.py::test_ST_SH_CA_shipped_cannot_cancel
+
